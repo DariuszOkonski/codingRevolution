@@ -3,6 +3,7 @@ import { useEffect } from "react";
 const Blocks = () => {
   useEffect(() => {
     console.log("Blocks created");
+
     return () => {
       console.log("Blocks removed");
     };
