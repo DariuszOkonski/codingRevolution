@@ -1,9 +1,7 @@
-import UseRef from "./components/UseRef";
-
 const App = () => {
   return (
     <>
-      <UseRef />
+      <h1>Hello</h1>
     </>
   );
 };
