@@ -1,7 +1,9 @@
-import { useContext } from "react";
+/* eslint-disable no-unused-vars */
+import { useContext, use } from "react";
 import { MyContext } from "../context";
 
 const UserItem = () => {
+  // const context = use(MyContext);
   const context = useContext(MyContext);
 
   console.log(context);
