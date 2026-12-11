@@ -1,5 +1,11 @@
+import UseRef from "./components/UseRef";
+
 const App = () => {
-  return <h1>Hello world</h1>;
+  return (
+    <>
+      <UseRef />
+    </>
+  );
 };
 
 export default App;
