@@ -1,9 +1,9 @@
 import UserItem from "./UserItem";
 
-const Users = (props) => {
+const Users = () => {
   return (
     <div>
-      <UserItem {...props} />
+      <UserItem />
     </div>
   );
 };
