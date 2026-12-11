@@ -10,10 +10,15 @@ const UseRef = () => {
   return (
     <div>
       <h1>form:</h1>
-      <input ref={textInput} type="text" />
+      {/* <input ref={textInput} type="text" /> */}
+      <InputComponent ref={textInput} />
       <button onClick={triggerHandler}>Trigger</button>
     </div>
   );
+};
+
+const InputComponent = ({ ref }) => {
+  return <input type="text" ref={ref} />;
 };
 
 export default UseRef;
