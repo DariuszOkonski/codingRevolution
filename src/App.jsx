@@ -1,9 +1,9 @@
-import AppContextComponent from "./components/appContextComponent/AppContextComponent";
+import WhoPaysTheBill from "./projects/p01_whoPaysTheBill/WhoPaysTheBill";
 
 const App = () => {
   return (
     <>
-      <AppContextComponent />
+      <WhoPaysTheBill />
     </>
   );
 };
