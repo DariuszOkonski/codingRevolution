@@ -6,9 +6,22 @@ const UserItem = () => {
   // const context = use(MyContext);
   const context = useContext(MyContext);
 
-  console.log(context);
-
-  return <div>UserItem</div>;
+  return (
+    <div>
+      {context.activeState
+        ? context.users.map((user) => {
+            return (
+              <div key={user.id}>
+                <div>Name: {user.name}</div>
+              </div>
+            );
+          })
+        : null}
+      <button onClick={context.setActive}>Toggle it!!!</button>
+      <hr />
+      <button onClick={() => context.addUser("Ron")}>Add user</button>
+    </div>
+  );
 };
 
 export default UserItem;
