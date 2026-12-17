@@ -1,5 +1,5 @@
 const Stage1 = () => {
-  return <div>StageOne</div>;
+  return <div>Stage 1</div>;
 };
 
 export default Stage1;
