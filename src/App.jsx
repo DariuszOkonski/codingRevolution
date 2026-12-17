@@ -1,9 +1,9 @@
-import WhoPaysTheBill from "./projects/p01_whoPaysTheBill/WhoPaysTheBill";
+import AppP01 from "./projects/p01_whoPaysTheBill/AppP01";
 
 const App = () => {
   return (
     <>
-      <WhoPaysTheBill />
+      <AppP01 />
     </>
   );
 };
