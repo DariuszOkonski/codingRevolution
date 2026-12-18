@@ -7,7 +7,16 @@ const Stage1 = () => {
   const context = useContext(MyContext);
 
   const handleSubmit = (e) => {
-    e.preventeDefault();
+    e.preventDefault();
+    const value = textInput.current.value;
+
+    /// validation
+    if (!value) {
+      return;
+    }
+
+    context.addPlayer(value);
+    textInput.current.value = "";
   };
 
   return (
@@ -24,6 +33,27 @@ const Stage1 = () => {
           <Button className="miami" variant="primary" type="submit">
             Add Player
           </Button>
+
+          {context.players && context.players.length > 0 ? (
+            <>
+              <hr />
+              <div>
+                <ul className="list-group">
+                  {context.players.map((player, idx) => (
+                    <li
+                      key={idx}
+                      className="list-group-item d-flex justify-content-between align-items-center list-group-item-action"
+                    >
+                      {player}
+                      <span className="badge badge-danger">X</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="action_button">NEXT</div>
+            </>
+          ) : null}
         </Form.Group>
       </Form>
     </>

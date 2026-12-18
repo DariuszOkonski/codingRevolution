@@ -4,16 +4,23 @@ const MyContext = createContext();
 
 const MyProvider = (props) => {
   const [stage, setStage] = useState(1);
-  const [players, setPlayers] = useState([]);
+  const [players, setPlayer] = useState([]);
   const [result, setResult] = useState("");
+
+  const addPlayerHandler = (name) => {
+    setPlayer((prevState) => [...prevState, name]);
+  };
 
   return (
     <>
       <MyContext.Provider
         value={{
-          stage,
-          players,
-          result,
+          // state
+          stage: stage,
+          players: players,
+          result: result,
+          // methods
+          addPlayer: addPlayerHandler,
         }}
       >
         {props.children}
