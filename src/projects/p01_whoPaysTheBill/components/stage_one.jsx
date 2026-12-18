@@ -5,18 +5,28 @@ import { MyContext } from "../context";
 const Stage1 = () => {
   const textInput = useRef();
   const context = useContext(MyContext);
+  const [error, setError] = useState([false, ""]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const value = textInput.current.value;
 
-    /// validation
-    if (!value) {
-      return;
+    const validate = validateInput(value);
+
+    if (validate) {
+      setError([false, ""]);
+      context.addPlayer(value);
+      textInput.current.value = "";
+    }
+  };
+
+  const validateInput = (value) => {
+    if (value === "") {
+      setError([true, "Sorry, you need to add something"]);
+      return false;
     }
 
-    context.addPlayer(value);
-    textInput.current.value = "";
+    return true;
   };
 
   return (
@@ -29,6 +39,8 @@ const Stage1 = () => {
             name="player"
             ref={textInput}
           />
+
+          {error[0] ? <Alert>{error[1]}</Alert> : null}
 
           <Button className="miami" variant="primary" type="submit">
             Add Player
