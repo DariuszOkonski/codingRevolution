@@ -26,6 +26,11 @@ const Stage1 = () => {
       return false;
     }
 
+    if (value.length <= 2) {
+      setError([true, "Sorry, you need 3 char at least"]);
+      return false;
+    }
+
     return true;
   };
 
