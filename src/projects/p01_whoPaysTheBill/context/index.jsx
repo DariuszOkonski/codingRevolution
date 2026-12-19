@@ -1,4 +1,5 @@
 import { createContext, useState } from "react";
+import { ToastContainer, toast } from "react-toastify";
 
 const MyContext = createContext();
 
@@ -18,6 +19,17 @@ const MyProvider = (props) => {
     setPlayers(newArray);
   };
 
+  const nextHandler = () => {
+    if (players.length < 2) {
+      toast.error("You need more than one player", {
+        position: "top-left",
+        autoClose: 2000,
+      });
+    } else {
+      setStage(2);
+    }
+  };
+
   return (
     <>
       <MyContext.Provider
@@ -29,10 +41,12 @@ const MyProvider = (props) => {
           // methods
           addPlayer: addPlayerHandler,
           removePlayer: removePlayerHandler,
+          next: nextHandler,
         }}
       >
         {props.children}
       </MyContext.Provider>
+      <ToastContainer />
     </>
   );
 };

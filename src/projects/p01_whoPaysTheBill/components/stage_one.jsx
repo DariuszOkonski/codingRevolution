@@ -73,7 +73,9 @@ const Stage1 = () => {
                 </ul>
               </div>
 
-              <div className="action_button">NEXT</div>
+              <div className="action_button" onClick={() => context.next()}>
+                NEXT
+              </div>
             </>
           ) : null}
         </Form.Group>
