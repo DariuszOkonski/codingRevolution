@@ -27,7 +27,15 @@ const MyProvider = (props) => {
       });
     } else {
       setStage(2);
+      setTimeout(() => {
+        generateLoser();
+      }, 2000);
     }
+  };
+
+  const generateLoser = () => {
+    let result = players[Math.floor(Math.random() * players.length)];
+    setResult(result);
   };
 
   return (
