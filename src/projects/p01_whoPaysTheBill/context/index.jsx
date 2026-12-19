@@ -4,11 +4,18 @@ const MyContext = createContext();
 
 const MyProvider = (props) => {
   const [stage, setStage] = useState(1);
-  const [players, setPlayer] = useState([]);
+  const [players, setPlayers] = useState([]);
   const [result, setResult] = useState("");
 
   const addPlayerHandler = (name) => {
-    setPlayer((prevState) => [...prevState, name]);
+    setPlayers((prevState) => [...prevState, name]);
+  };
+
+  const removePlayerHandler = (idx) => {
+    let newArray = [...players];
+    newArray.splice(idx, 1);
+
+    setPlayers(newArray);
   };
 
   return (
@@ -21,6 +28,7 @@ const MyProvider = (props) => {
           result: result,
           // methods
           addPlayer: addPlayerHandler,
+          removePlayer: removePlayerHandler,
         }}
       >
         {props.children}
