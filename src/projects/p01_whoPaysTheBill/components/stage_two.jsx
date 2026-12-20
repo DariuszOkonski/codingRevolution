@@ -10,6 +10,15 @@ const Stage2 = () => {
         <h3>The loser is:</h3>
         {context.result}
       </div>
+      <div className="action_button" onClick={() => context.resetGame()}>
+        Start Over
+      </div>
+      <div
+        className="action_button btn_2"
+        onClick={() => context.generateNewLoser()}
+      >
+        Get new loser
+      </div>
     </>
   );
 };
