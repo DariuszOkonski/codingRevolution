@@ -1,5 +1,15 @@
+import { useNavigate } from "react-router";
+
 const Profile = () => {
-  return <h1>Profile</h1>;
+  const navigate = useNavigate();
+
+  return (
+    <>
+      <h1>Profile</h1>
+
+      <button onClick={() => navigate("/")}>Go to home</button>
+    </>
+  );
 };
 
 export default Profile;
