@@ -1,7 +1,9 @@
+import AppSandbox from "./sandbox/AppSandbox";
+
 const App = () => {
   return (
     <>
-      <h1>Hello</h1>
+      <AppSandbox />
     </>
   );
 };
